@@ -24,6 +24,7 @@ body {
   color: var(--ink);
   font-family: var(--serif);
   font-size: 1.06rem;
+  font-weight: 300;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -48,12 +49,11 @@ h3 { font-weight: 700; font-size: 1.15rem; }
 
 section { padding: 3.5rem 0; }
 
-/* bande rose pâle arrondie, inspirée du CV */
+/* titre de section, sans surlignage */
 .bande {
   display: inline-block;
-  background: linear-gradient(120deg, var(--soft), var(--accent-2));
-  border-radius: var(--radius);
-  padding: 1.1rem 1.8rem;
+  background: none;
+  padding: 0;
   margin-bottom: 1.6rem;
 }
 
