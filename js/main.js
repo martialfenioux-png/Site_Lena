@@ -38,17 +38,36 @@ if (filtres.length) {
   });
 }
 
-/* Formulaire de contact : ouvre le client mail pré-rempli */
+/* Formulaire de contact : envoi via Formspree (sans exposer d'adresse e-mail) */
 const form = document.querySelector("form.contact");
 if (form) {
-  form.addEventListener("submit", (e) => {
+  const status = document.getElementById("form-status");
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const nom = form.querySelector("#nom").value.trim();
-    const email = form.querySelector("#email").value.trim();
-    const message = form.querySelector("#message").value.trim();
-    const corps = encodeURIComponent(`Nom : ${nom}\nE-mail : ${email}\n\n${message}`);
-    window.location.href = `mailto:feniouxlena@gmail.com?subject=${encodeURIComponent(
-      "Contact via le portfolio — " + nom
-    )}&body=${corps}`;
+    if (form.action.includes("VOTRE_ID_FORMSPREE")) {
+      status.textContent =
+        "Le formulaire n'est pas encore activé. Contactez-moi via mes réseaux professionnels.";
+      return;
+    }
+    const bouton = form.querySelector("button[type=submit]");
+    bouton.disabled = true;
+    status.textContent = "Envoi en cours…";
+    try {
+      const rep = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      if (rep.ok) {
+        status.textContent = "Message envoyé, merci ! Je vous répondrai rapidement.";
+        form.reset();
+      } else {
+        status.textContent = "Une erreur est survenue, merci de réessayer.";
+      }
+    } catch {
+      status.textContent = "Une erreur est survenue, merci de réessayer.";
+    } finally {
+      bouton.disabled = false;
+    }
   });
 }

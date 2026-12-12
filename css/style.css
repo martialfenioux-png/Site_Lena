@@ -485,6 +485,13 @@ form.contact button {
   cursor: pointer;
 }
 
+.form-status {
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  min-height: 1.3em;
+  color: #6d666b;
+}
+
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

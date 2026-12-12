@@ -39,6 +39,18 @@ portfolio/
 └── assets/img/             Visuels extraits et optimisés du portfolio PDF
 ```
 
+## Confidentialité des contacts
+
+Aucune adresse e-mail ni numéro de téléphone n'apparaît sur le site. Le formulaire
+de contact s'appuie sur [Formspree](https://formspree.io) (gratuit, sans back-end) :
+
+1. Créer un compte sur formspree.io et un nouveau formulaire
+2. Copier l'identifiant du formulaire (ex. `https://formspree.io/f/xyzabcd`)
+3. Dans `contact.html`, remplacer `VOTRE_ID_FORMSPREE` par cet identifiant
+
+Tant que ce n'est pas fait, le formulaire affiche un message indiquant qu'il n'est
+pas encore activé — aucune adresse n'est exposée dans le code source.
+
 ## Mise en ligne
 
 Le dossier est 100 % statique : glisser-déposer sur Netlify Drop, ou dépôt sur
