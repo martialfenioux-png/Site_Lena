@@ -303,6 +303,35 @@ nav a:hover { color: var(--accent); }
   padding: 0.45rem 0.3rem 0;
 }
 
+/* ---------- sections de projet (titre + rangées d'images) ---------- */
+.sous-titre-projet {
+  font-size: clamp(1.25rem, 2.6vw, 1.8rem);
+  margin: 0 0 1.4rem;
+}
+
+.rangee {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  align-items: flex-start;
+  margin-bottom: 1.2rem;
+}
+
+.rangee figure {
+  margin: 0;
+}
+
+.rangee img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .rangee figure { width: 100% !important; }
+}
+
 .palette {
   display: flex;
   flex-wrap: wrap;
