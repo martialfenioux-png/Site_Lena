@@ -92,12 +92,12 @@ au prix d'une duplication volontairement assumée pour rester sans outillage.
 ├── index.html                    Accueil (hero dégradé rose, projets sélectionnés, présentation)
 ├── a-propos.html                 À propos = CV complet (formations, stages, compétences, langues, centres d'intérêt)
 ├── projets.html                  Grille des 8 projets avec filtres par catégorie (JS)
-├── projet-*.html                 8 pages de projet (galerie, palette, typographies, navigation précédent/suivant)
+├── projet-*.html                 8 pages de projet (moodboard + réalisations, palette, typographies, navigation précédent/suivant)
 ├── contact.html                  Localisation + CV + formulaire Formspree
 ├── cv-lea-fenioux.pdf            CV téléchargeable (532 Ko)
 ├── css/style.css                 Charte graphique et composants (~12 Ko)
 ├── js/main.js                    Menu mobile, apparitions au défilement, filtres projets, envoi du formulaire (~2,3 Ko)
-├── assets/img/                   104 visuels JPEG extraits et optimisés du portfolio PDF (~6,5 Mo au total)
+├── assets/img/                   57 visuels JPEG (une image par groupement du portfolio de présentation, ~7,3 Mo au total)
 └── docs-spec.md                  Le présent document
 ```
 
@@ -173,7 +173,9 @@ Grille filtrable par catégorie via boutons `.filtres` :
 ### 6.4 Pages projet (`projet-*.html`, 8 pages)
 
 - En-tête : étiquette catégorie + titre majuscules + année.
-- Texte de présentation + galerie d'images en grille (`.galerie`).
+- Texte de présentation, puis **2 sections** (Moodboard / Réalisations) : une image
+  par groupement du portfolio de présentation, disposées en rangées proportionnelles
+  (`.rangee`).
 - Section **Palette** : pastilles couleurs avec codes hex du projet
   (ex. Clearway : `#8fc6ea`, `#424953`, `#d8dec4`, `#f4ee95`, `#b6bec1`).
 - Navigation projet précédent / suivant en bas de page.
@@ -191,7 +193,7 @@ Grille filtrable par catégorie via boutons `.filtres` :
 | Domaine | État livré |
 |---|---|
 | **Responsive** | Viewport + CSS fluide (`clamp()`, grilles auto-fit) ; menu burger sous desktop |
-| **Performance** | Aucun JS/framework lourd (2,3 Ko de JS, 12 Ko de CSS) ; images `loading="lazy"` ; total images ~6,5 Mo pour 104 fichiers |
+| **Performance** | Aucun JS/framework lourd (2,3 Ko de JS, 12 Ko de CSS) ; images `loading="lazy"` ; total images ~7,3 Mo pour 57 fichiers |
 | **Accessibilité** | Lien d'évitement « Aller au contenu », `aria-current` sur la nav active, `aria-expanded` sur le burger, `role="status"` sur le retour du formulaire, `alt` descriptifs |
 | **SEO / partage** | `title` + `meta description` + Open Graph (title/description) sur chaque page |
 | **À faire (non bloquant)** | `favicon`, `sitemap.xml`, `robots.txt`, images AVIF/WebP (actuellement JPEG) |
